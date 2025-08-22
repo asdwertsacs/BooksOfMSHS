@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Borrow Logs</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Library</h2>
+            </div>
+            <div class="sidebar-menu">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/users">Users</a>
+                <a href="/logs">Borrow Logs</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1>Borrow Logs</h1>
+            </header>
+            <% if(!logs || logs.length===0){ %>
+                <p>No borrow records yet.</p>
+                <% } else { %>
+                    <table>
+                        <tr>
+                            <th>Book</th>
+                            <th>Borrowed By</th>
+                            <th>Date</th>
+                        </tr>
+                        <% logs.forEach(log=> { %>
+                            <tr>
+                                <td>
+                                    <%= log.title %>
+                                </td>
+                                <td>
+                                    <%= log.username %>
+                                </td>
+                                <td>
+                                    <%= log.date %>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </table>
+                    <% } %>
+        </main>
+    </div>
+</body>
+
+</html>

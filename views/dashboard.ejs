@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Library</h2>
+            </div>
+            <div class="sidebar-menu">
+                <a href="/dashboard">Dashboard</a>
+                <% if(user.role==='librarian' ){ %>
+                    <a href="/logs">Borrow Logs</a>
+                    <a href="/users">Users</a>
+                    <% } %>
+                        <a href="/logout">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1>Welcome, <%= user.username %> (<%= user.role %>)</h1>
+            </header>
+
+            <!-- Add Book (Librarian only) -->
+            <% if(user.role==='librarian' ){ %>
+                <section id="add-book">
+                    <h2>Add Book</h2>
+                    <form action="/add-book" method="POST" enctype="multipart/form-data">
+                        <input type="text" name="title" placeholder="Title" required>
+                        <input type="text" name="author" placeholder="Author" required>
+                        <input type="file" name="image" accept="image/*">
+                        <button type="submit">Add Book</button>
+                    </form>
+                </section>
+                <% } %>
+
+                    <!-- Books Grid -->
+                    <section class="books-grid">
+                        <% books.forEach(book=> { %>
+                            <div class="book-card"
+                                style="background-image: url('<%= book.image ? '/images/' + book.image : '/images/book_placeholder.jpg' %>');">
+                                <div class="book-info">
+                                    <h3>
+                                        <%= book.title %>
+                                    </h3>
+                                    <p>Author: <%= book.author %>
+                                    </p>
+                                    <p>Status: <%= book.available ? 'Available' : 'Borrowed' %>
+                                    </p>
+                                    <% if(user.role==='librarian' ) { %>
+                                        <form action="/remove-book" method="POST">
+                                            <input type="hidden" name="book_id" value="<%= book.id %>">
+                                            <button type="submit">Remove</button>
+                                        </form>
+                                        <% } else if(book.available) { %>
+                                            <form action="/borrow-book" method="POST">
+                                                <input type="hidden" name="book_id" value="<%= book.id %>">
+                                                <button type="submit">Borrow</button>
+                                            </form>
+                                            <% } %>
+                                </div>
+                            </div>
+                            <% }) %>
+                    </section>
+        </div>
+    </div>
+</body>
+
+</html>

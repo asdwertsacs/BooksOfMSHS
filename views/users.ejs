@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Library</h2>
+            </div>
+            <div class="sidebar-menu">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/users">Users</a>
+                <a href="/logs">Borrow Logs</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1>Users</h1>
+            </header>
+            <table>
+                <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+                <% users.forEach(u=> { %>
+                    <tr>
+                        <td>
+                            <%= u.username %>
+                        </td>
+                        <td>
+                            <%= u.role %>
+                        </td>
+                        <td>
+                            <form action="/delete-user" method="POST">
+                                <input type="hidden" name="user_id" value="<%= u.id %>">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </table>
+        </main>
+    </div>
+</body>
+
+</html>
